@@ -1,0 +1,1 @@
+Run traditionnal REST operations for an Helloquent model.
