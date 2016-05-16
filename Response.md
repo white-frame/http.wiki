@@ -1,0 +1,1 @@
+Handle ajax and browser response in a elegant syntax.
