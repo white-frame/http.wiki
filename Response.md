@@ -1,52 +1,58 @@
-The response handle Ajax and Browser reponse.
-* Browser : Return views or redirections.
-* Ajax : Return a [JSend](https://github.com/laracasts/flash) response
-
-## General (Ajax & Browser)
-
 ### Status
 
-Set the status of your response : 
+```php
+return $this->response()->success($message = null)
+return $this->response()->fail($message = null)
+return $this->response()->warning($message = null)
+return $this->response()->error($message = null)
+```
 
-* `$this->response()->success($message = null)`
-* `$this->response()->fail($message = null)`
-* `$this->response()->warning($message = null)`
-* `$this->response()->error($message = null)`
+Set the status of the action (*browser* : flash a [Laracast/Flash](https://github.com/laracasts/flash) message into the session, *Ajax* : return a status into a JSend response).
 
-##### What it does :
-* **Browser** : Flash message type into a [Laracast/Flash](https://github.com/laracasts/flash) format (you can replace the MessageHandler).
-* **Ajax** : Make a typed JSend response.
+### Views
 
-## Browser only
+```php
+$this->response()->view($view, array $bind = [])
+```
 
-### View or redirect
+Return a view for a browser response
 
-* `$this->response()->view($view, array $bind = [])`
-* `$this->response()->redirect($url)`
+### Redirections
 
+```php
+$this->response()->redirect($url)
+```
 
-##### What it does :
-* **Browser** : Return a view or a redirection.
-* *Ajax : do nothing.*
+Return a redirection for a browser response.
 
-## Ajax only
+### Eloquent Model
 
-### Model, Collections
+```php
+return $this->response()->item(Model $model)
+```
 
-Return a `WhiteFrame\Helloquent` model or collection :
+Format an eloquent model with his Transformer and put it into `data` offset of a Ajax JSend response.
 
-* `$this->response()->item(Model $model)`
-* `$this->response()->collection(Collection $collection)`
+### Eloquent Collection
 
-##### What it does :
-* **Ajax** : Convert models with associated transformer into the `data` JSEND response.
-* *Browser : do nothing*
+```php
+$this->response()->collection(Collection $collection)
+```
 
-### Manual datas and metas
+Format an eloquent collection with his Transformer and put it into `data` offset of a Ajax JSend response.
 
-* `$this->response()->datas($datas)`
-* `$this->response()->metas(array $metas)`
+### Datas
 
-##### What it does :
-* **Ajax** : Bring `datas` into the `data` or merge metas into the JSEND response.
-* *Browser : do nothing*
+```php
+$this->response()->datas($datas)
+```
+
+Manually specify the `data` offset content of the Ajax JSend response.
+
+### Metas
+
+```php
+$this->response()->metas(array $metas)
+```
+
+Add metas into the Ajax JSend response.
