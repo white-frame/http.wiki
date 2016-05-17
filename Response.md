@@ -12,7 +12,7 @@ Set the status of the action (*browser* : flash a [Laracast/Flash](https://githu
 ### Views
 
 ```php
-$this->response()->view($view, array $bind = [])
+return $this->response()->view($view, array $bind = [])
 ```
 
 Return a view for a browser response
@@ -20,7 +20,7 @@ Return a view for a browser response
 ### Redirections
 
 ```php
-$this->response()->redirect($url)
+return $this->response()->redirect($url)
 ```
 
 Return a redirection for a browser response.
@@ -36,7 +36,7 @@ Format an eloquent model with his Transformer and put it into `data` offset of a
 ### Eloquent Collection
 
 ```php
-$this->response()->collection(Collection $collection)
+return $this->response()->collection(Collection $collection)
 ```
 
 Format an eloquent collection with his Transformer and put it into `data` offset of a Ajax JSend response.
@@ -44,7 +44,7 @@ Format an eloquent collection with his Transformer and put it into `data` offset
 ### Datas
 
 ```php
-$this->response()->datas($datas)
+return $this->response()->datas($datas)
 ```
 
 Manually specify the `data` offset content of the Ajax JSend response.
@@ -52,7 +52,7 @@ Manually specify the `data` offset content of the Ajax JSend response.
 ### Metas
 
 ```php
-$this->response()->metas(array $metas)
+return $this->response()->metas(array $metas)
 ```
 
 Add metas into the Ajax JSend response.
